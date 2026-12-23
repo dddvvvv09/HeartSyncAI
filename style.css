@@ -1,0 +1,470 @@
+
+:root {
+    --gold: #e6c69c;
+    --light: #ffe8cb;
+    --purple: #b98cff;
+    --muted: #c9b8d6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            #302044,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 90% 90%,
+            #351b43,
+            transparent 60%
+        ),
+        #060711;
+
+    color: var(--light);
+
+    font-family: Georgia, serif;
+
+    overflow-x: hidden;
+}
+
+/* Animated universe */
+
+#stars,
+#stardust {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+#stardust {
+    overflow: hidden;
+}
+
+main {
+    position: relative;
+
+    width: min(92%, 760px);
+
+    padding: 35px 20px 100px;
+
+    text-align: center;
+}
+
+/* Glass effect */
+
+section {
+    padding: 40px 25px;
+
+    border: 1px solid #e6c69c44;
+    border-radius: 30px;
+
+    background: #ffffff08;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 0 60px #b98cff15,
+        0 20px 80px #00000055;
+
+    animation: appear 1.8s ease;
+}
+
+small,
+footer {
+    font: 11px Arial, sans-serif;
+
+    letter-spacing: 3px;
+
+    color: var(--gold);
+}
+
+/* Magical symbol */
+
+.symbol {
+    font-size: 100px;
+
+    color: #ffe6b0;
+
+    text-shadow:
+        0 0 20px #ffe6b0,
+        0 0 45px #b98cff,
+        0 0 80px #b98cff55;
+
+    animation: breathe 3s infinite;
+
+    margin: 20px 0;
+}
+
+/* Romantic messages */
+
+h1 {
+    font-size: clamp(28px, 5vw, 50px);
+
+    font-weight: normal;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+    margin: 20px 0;
+
+    text-shadow: 0 0 30px #b98cff44;
+}
+
+p {
+    color: var(--muted);
+
+    line-height: 1.8;
+    font-size: 18px;
+
+    margin: 15px 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* Name input */
+
+input {
+    width: min(100%, 400px);
+
+    padding: 17px 25px;
+
+    text-align: center;
+
+    border: 1px solid #c6a47a;
+
+    border-radius: 40px;
+
+    background: #e4c49b12;
+
+    color: var(--light);
+
+    font: 17px Georgia, serif;
+
+    outline: none;
+
+    margin: 15px 0;
+}
+
+input::placeholder {
+    color: #a99ab8;
+}
+
+input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 20px #e6c69c33,
+        0 0 35px #b98cff22;
+}
+
+/* Golden buttons */
+
+button {
+    font: 16px Georgia, serif;
+
+    padding: 14px 25px;
+
+    border: 1px solid #c6a47a;
+    border-radius: 40px;
+
+    background: #e4c49b15;
+
+    color: var(--light);
+
+    margin: 8px 5px;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+}
+
+button:hover {
+    background: #e4c49b33;
+
+    box-shadow:
+        0 0 20px #e6c69c44,
+        0 0 40px #b98cff22;
+
+    transform: scale(1.04);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* Privacy message */
+
+.note {
+    font: 12px/1.7 Arial, sans-serif;
+
+    color: var(--muted);
+
+    margin: 15px 0;
+}
+
+#error {
+    color: #ff9da8;
+    font-size: 13px;
+}
+
+/* Camera scanner */
+
+#camera {
+    margin-top: 25px;
+}
+
+.frame {
+    position: relative;
+
+    width: min(100%, 440px);
+
+    aspect-ratio: 4 / 3;
+
+    margin: auto;
+
+    background: #080b15;
+
+    border: 1px solid #e6c69c66;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 35px #b98cff22;
+}
+
+video,
+#overlay {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transform: scaleX(-1);
+}
+
+#overlay {
+    pointer-events: none;
+}
+
+/* Scanner corners */
+
+.corner {
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    border: 0 solid var(--gold);
+
+    z-index: 5;
+}
+
+.top-left {
+    top: 0;
+    left: 0;
+    border-top-width: 3px;
+    border-left-width: 3px;
+}
+
+.top-right {
+    top: 0;
+    right: 0;
+    border-top-width: 3px;
+    border-right-width: 3px;
+}
+
+.bottom-left {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+}
+
+.bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+}
+
+/* Scanning laser */
+
+#scan {
+    position: absolute;
+
+    width: 100%;
+    height: 2px;
+
+    background: #ffe6b0;
+
+    box-shadow:
+        0 0 20px #ffe6b0,
+        0 0 35px #e6c69c;
+
+    animation: scan 2s linear infinite;
+}
+
+progress {
+    width: 80%;
+    height: 7px;
+
+    accent-color: #e6c69c;
+}
+
+#status {
+    color: #e6c69c;
+    font-size: 15px;
+}
+
+/* Stardust */
+
+.dust {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ffe6b0;
+
+    box-shadow: 0 0 15px #ffe6b0;
+
+    animation: floatDust 5s linear forwards;
+}
+
+/* Music control */
+
+#sound {
+    position: fixed;
+
+    bottom: 15px;
+    right: 15px;
+
+    z-index: 10;
+
+    font-size: 12px;
+
+    background: #151023;
+}
+
+footer {
+    position: fixed;
+
+    bottom: 25px;
+    left: 15px;
+
+    font-size: 9px;
+
+    pointer-events: none;
+}
+
+/* Animations */
+
+@keyframes scan {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatDust {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-200px);
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 500px) {
+
+    footer {
+        bottom: 65px;
+    }
+
+    section {
+        padding: 25px 15px;
+    }
+
+    .symbol {
+        font-size: 75px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

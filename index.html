@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HeartSync AI | With Love, Dev</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <!-- Animated universe -->
+
+    <canvas id="stars"></canvas>
+
+    <div id="stardust"></div>
+
+
+    <!-- Romantic piano music -->
+
+    <audio id="music" loop preload="auto">
+
+        <source src="/assets/perfect.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+
+    <main>
+
+        <!-- Visitor Registration -->
+
+        <section id="welcome">
+
+            <small>H E A R T S Y N C · A I</small>
+
+            <div class="symbol">∞</div>
+
+            <h1>
+                Every beautiful story begins with a name.
+            </h1>
+
+            <p>
+                Before we begin, may I know yours?
+            </p>
+
+            <form id="form">
+
+                <input
+                    id="name"
+                    type="text"
+                    required
+                    maxlength="80"
+                    placeholder="Enter your beautiful name"
+                    autocomplete="given-name"
+                    aria-label="Your name"
+                >
+
+
+                <button type="submit">
+
+                    Enter my universe ✧
+
+                </button>
+
+                <p id="error" role="alert"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Romantic Story -->
+
+        <section id="story" hidden>
+
+            <small id="chapter"></small>
+
+            <div class="symbol" id="symbol">
+
+                ♡
+
+            </div>
+
+            <h1 id="line"></h1>
+
+            <p id="detail"></p>
+
+
+            <!-- AI Face Recognition Scanner -->
+
+            <div id="camera" hidden>
+
+                <div class="frame">
+
+                    <!-- Live webcam -->
+
+                    <video
+                        id="video"
+                        autoplay
+                        muted
+                        playsinline>
+                    </video>
+
+
+                    <!-- Face detection overlay -->
+
+                    <canvas id="overlay"></canvas>
+
+
+                    <!-- Cinematic scanner corners -->
+
+                    <div class="corner top-left"></div>
+
+                    <div class="corner top-right"></div>
+
+                    <div class="corner bottom-left"></div>
+
+                    <div class="corner bottom-right"></div>
+
+
+                    <!-- Animated scanning line -->
+
+                    <div id="scan" hidden></div>
+
+                </div>
+
+
+                <!-- Recognition status -->
+
+                <p id="status" role="status">
+
+                    Camera is currently off.
+
+                </p>
+
+
+                <!-- Recognition progress -->
+
+                <progress
+                    id="progress"
+                    max="100"
+                    value="0">
+                </progress>
+
+
+                <!-- Camera privacy -->
+
+                <p class="note">
+
+                    Facial matching is optional. With your
+                    permission, your camera image will be
+                    compared with a private reference photograph
+                    on this laptop.
+
+                    Camera images will not be saved.
+
+                </p>
+
+
+                <!-- Enable Face Recognition -->
+
+                <button id="enable" type="button">
+
+                    Enable camera and face matching ✧
+
+                </button>
+
+
+                <!-- Skip or stop recognition -->
+
+                <button id="skip" type="button">
+
+                    Continue without camera
+
+                </button>
+
+            </div>
+
+
+            <!-- Personal Confirmation -->
+
+            <div id="choices" hidden>
+
+                <button id="yes" type="button">
+
+                    Yes, that's me ♡
+
+                </button>
+
+                <button id="no" type="button">
+
+                    Just visiting
+
+                </button>
+
+            </div>
+
+
+            <!-- Story Navigation -->
+
+            <button id="next" type="button">
+
+                Continue ✧
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Background Music Control -->
+
+    <button id="sound" type="button">
+
+        ♫ Play music
+
+    </button>
+
+
+    <!-- Personal Signature -->
+
+    <footer>
+
+        CREATED WITH LOVE, DEV ♡
+
+    </footer>
+
+
+    <!-- Main website JavaScript -->
+
+    <script src="/script.js"></script>
+
+
+    <!-- Personalized Face Recognition JavaScript -->
+
+    <script src="/recognition.js"></script>
+
+
+</body>
+
+</html>
